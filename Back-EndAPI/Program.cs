@@ -1,3 +1,4 @@
+using Back_EndAPI.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -24,10 +25,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // REGISTER YOUR HERO SERVICE
 builder.Services.AddScoped(typeof(CrudService<>));
 builder.Services.AddScoped<CharacterService>();
-
-
-
-
+// Register Employee Service
+builder.Services.AddScoped<EmployeeService>();
 
 var app = builder.Build();
 
